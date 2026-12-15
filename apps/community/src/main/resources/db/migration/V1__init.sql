@@ -1,0 +1,37 @@
+﻿-- community-service: 论坛 + 聊天 + 留言
+CREATE TABLE IF NOT EXISTS forum (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  title VARCHAR(200) DEFAULT NULL COMMENT '帖子标题',
+  content LONGTEXT NOT NULL COMMENT '帖子内容',
+  parentid BIGINT DEFAULT 0 COMMENT '父节点id',
+  userid BIGINT NOT NULL COMMENT '用户id',
+  username VARCHAR(200) DEFAULT NULL COMMENT '用户名',
+  isdone VARCHAR(50) DEFAULT '开放' COMMENT '状态',
+  PRIMARY KEY (id),
+  KEY idx_parentid (parentid),
+  KEY idx_userid (userid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='健康论坛';
+
+CREATE TABLE IF NOT EXISTS chat (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  userid BIGINT NOT NULL COMMENT '用户id',
+  adminid BIGINT DEFAULT NULL COMMENT '管理员id',
+  ask LONGTEXT COMMENT '提问',
+  reply LONGTEXT COMMENT '回复',
+  isreply INT DEFAULT 0 COMMENT '是否回复',
+  PRIMARY KEY (id),
+  KEY idx_userid (userid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='在线咨询';
+
+CREATE TABLE IF NOT EXISTS messages (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  userid BIGINT NOT NULL COMMENT '留言人id',
+  username VARCHAR(200) DEFAULT NULL COMMENT '用户名',
+  content LONGTEXT NOT NULL COMMENT '留言内容',
+  reply LONGTEXT COMMENT '回复内容',
+  PRIMARY KEY (id),
+  KEY idx_userid (userid)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='留言板';

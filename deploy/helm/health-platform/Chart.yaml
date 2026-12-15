@@ -1,0 +1,7 @@
+﻿apiVersion: v2
+name: health-platform
+description: 基于智能推荐的卫生健康系统 - 12微服务分布式平台
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+dependencies: []

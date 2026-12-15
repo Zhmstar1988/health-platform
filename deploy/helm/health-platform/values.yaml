@@ -1,0 +1,43 @@
+﻿replicaCount: 1
+image:
+  repository: health-platform
+  tag: latest
+  pullPolicy: IfNotPresent
+
+services:
+  gateway:     { port: 8080, replicas: 1 }
+  auth:        { port: 8081, replicas: 1 }
+  user:        { port: 8082, replicas: 1 }
+  doctor:      { port: 8083, replicas: 1 }
+  medication:  { port: 8084, replicas: 1 }
+  video:       { port: 8085, replicas: 1 }
+  appointment: { port: 8086, replicas: 1 }
+  payment:     { port: 8087, replicas: 1 }
+  recommendation: { port: 8088, replicas: 1 }
+  community:   { port: 8089, replicas: 1 }
+  content:     { port: 8090, replicas: 1 }
+  ops:         { port: 8091, replicas: 1 }
+
+hpa:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+istio:
+  enabled: false
+  mtls: PERMISSIVE
+
+nacos:
+  server-addr: nacos:8848
+mysql:
+  host: mysql-master
+  port: 3306
+  user: root
+  pwd: root
+redis:
+  host: redis-1
+  port: 6379
+seata:
+  enabled: true
+  group: health_tx_group

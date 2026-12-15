@@ -1,0 +1,18 @@
+seata:
+  enabled: true
+  application-id: health-appointment
+  tx-service-group: health_tx_group
+  enable-auto-data-source-proxy: true
+  data-source-proxy:
+    enabled: true
+  config:
+    type: nacos
+    nacos:
+      server-addr: 127.0.0.1:8848
+      namespace: default
+      group: SEATA_GROUP
+  registry:
+    type: nacos
+    nacos:
+      server-addr: 127.0.0.1:8848
+      cluster: default

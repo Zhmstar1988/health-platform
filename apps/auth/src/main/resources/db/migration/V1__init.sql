@@ -1,0 +1,26 @@
+﻿-- auth-service: 用户表 + token 表
+-- 注意: 使用原始 pinyin 表名, 与 db.sql 完全一致
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  username VARCHAR(100) NOT NULL COMMENT '用户名',
+  password VARCHAR(100) NOT NULL COMMENT '密码',
+  role VARCHAR(100) DEFAULT '管理员' COMMENT '角色',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '新增时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='管理员用户表';
+
+CREATE TABLE IF NOT EXISTS token (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  userid BIGINT NOT NULL COMMENT '用户id',
+  username VARCHAR(100) NOT NULL COMMENT '用户名',
+  tablename VARCHAR(100) DEFAULT NULL COMMENT '表名',
+  role VARCHAR(100) DEFAULT NULL COMMENT '角色',
+  token VARCHAR(500) NOT NULL COMMENT 'JWT Token',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '新增时间',
+  expiratedtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '过期时间',
+  PRIMARY KEY (id),
+  KEY idx_userid (userid),
+  KEY idx_token (token(100))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='JWT token表';

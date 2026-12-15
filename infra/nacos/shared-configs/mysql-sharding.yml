@@ -1,0 +1,19 @@
+spring:
+  shardingsphere:
+    datasource:
+      names: ds0,ds1,ds2,ds3
+    rules:
+      sharding:
+        tables:
+          yaopinliebiao:
+            actual-data-nodes: ds0.yaopinliebiao_0
+            table-strategy:
+              standard:
+                sharding-column: id
+                sharding-algorithm-name: yaopin-inline
+          zaixianyuyue:
+            actual-data-nodes: ds0.zaixianyuyue_0
+            table-strategy:
+              standard:
+                sharding-column: id
+                sharding-algorithm-name: appointment-inline

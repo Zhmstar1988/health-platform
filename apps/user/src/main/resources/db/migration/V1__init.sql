@@ -1,0 +1,16 @@
+﻿-- user-service: 用户表
+CREATE TABLE IF NOT EXISTS yonghu (
+  id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+  addtime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  zhanghao VARCHAR(200) NOT NULL COMMENT '账号',
+  mima VARCHAR(200) NOT NULL COMMENT '密码',
+  xingming VARCHAR(200) DEFAULT NULL COMMENT '姓名',
+  xingbie VARCHAR(200) DEFAULT NULL COMMENT '性别',
+  shouji VARCHAR(200) DEFAULT NULL COMMENT '手机',
+  youxiang VARCHAR(200) DEFAULT NULL COMMENT '邮箱',
+  touxiang VARCHAR(500) DEFAULT NULL COMMENT '头像',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_zhanghao (zhanghao),
+  KEY idx_mobile (shouji),
+  KEY idx_email (youxiang)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户';

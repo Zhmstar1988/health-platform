@@ -1,0 +1,27 @@
+server:
+  shutdown: graceful
+
+spring:
+  cloud:
+    nacos:
+      discovery:
+        heart-beat-interval: 5000
+        heart-beat-timeout: 15000
+        ip-delete-timeout: 30000
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+  configuration:
+    map-underscore-to-camel-case: false
+
+logging:
+  level:
+    root: info
+    com.health: debug

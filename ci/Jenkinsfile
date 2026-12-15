@@ -1,0 +1,32 @@
+﻿pipeline {
+    agent any
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Build') {
+            steps {
+                sh 'mvn -B -ntp clean package -pl apps/gateway,apps/auth,apps/user,apps/doctor,apps/medication,apps/video,apps/appointment,apps/payment,apps/recommendation,apps/community,apps/content,apps/ops -am -DskipTests'
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                script {
+                    ['gateway','auth','user','doctor','medication','video','appointment','payment','recommendation','community','content','ops'].each { svc ->
+                        sh "docker build -t health-platform/$svc:${env.BUILD_NUMBER} -f apps/$svc/Dockerfile ."
+                    }
+                }
+            }
+        }
+        stage('Deploy Dev') {
+            steps {
+                sh 'kubectl apply -f deploy/k8s/overlays/dev/'
+            }
+        }
+        stage('Deploy Prod') {
+            when { branch 'main' }
+            steps {
+                input message: 'Deploy to production?'
+                sh 'kubectl apply -f deploy/k8s/overlays/prod/'
+            }
+        }
+    }
+}
